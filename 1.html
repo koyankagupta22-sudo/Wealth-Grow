@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Term Insurance Calculator (Industry-standard)</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .calculator { max-width: 400px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 10px; }
+    input, select { width: 100%; padding: 10px; margin: 5px 0; }
+    button { background: #0077ff; color: white; padding: 10px; border: none; width: 100%; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #0059b3; }
+    .result { margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>Term Insurance Premium Estimator</h2>
+
+    <label>Age</label>
+    <select id="age">
+      <option value="20">20</option>
+      <option value="30">30</option>
+      <option value="40">40</option>
+      <!-- Add more ages if you have data -->
+    </select>
+
+    <label>Gender</label>
+    <select id="gender">
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+
+    <label>Sum Assured (₹ crores)</label>
+    <input type="number" id="coverCr" value="1" step="0.1" min="0.1">
+
+    <button onclick="calculatePremium()">Estimate Premium</button>
+
+    <div class="result" id="insuranceResult"></div>
+  </div>
+
+  <script>
+    function calculatePremium() {
+      const age = document.getElementById('age').value;
+      const gender = document.getElementById('gender').value;
+      const coverCr = parseFloat(document.getElementById('coverCr').value);
+      if (isNaN(coverCr) || coverCr <= 0) {
+        document.getElementById('insuranceResult').innerText = "Enter a valid cover amount (in crores).";
+        return;
+      }
+
+      // Base monthly premiums for ₹1 Cr
+      const rateTable = {
+        "20": { male: 589, female: 501 },
+        "30": { male: 759, female: 645 },
+        "40": { male: 1288, female: 1094 }
+      };
+
+      const base = rateTable[age];
+      if (!base) {
+        document.getElementById('insuranceResult').innerText = "Age not supported yet.";
+        return;
+      }
+
+      const basePremium = base[gender];
+      const estimated = basePremium * coverCr;
+
+      document.getElementById('insuranceResult').innerHTML = 
+        `Estimated Monthly Premium: ₹${estimated.toFixed(0)}<br>` +
+        `Based on market rates (₹${basePremium}/month per ₹1 Cr for a ${age}-year-old ${gender}).`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SWP Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .calculator { max-width: 400px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 10px; }
+    input { width: 100%; padding: 10px; margin: 5px 0; }
+    button { background: #0077ff; color: white; padding: 10px; border: none; width: 100%; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #0059b3; }
+    .result { margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>SWP Calculator</h2>
+    <label>Lump Sum Investment (₹)</label>
+    <input type="number" id="lumpSum" placeholder="e.g. 500000">
+    
+    <label>Withdrawal per Month (₹)</label>
+    <input type="number" id="withdrawal" placeholder="e.g. 10000">
+    
+    <label>Expected Annual Return (%)</label>
+    <input type="number" id="returnRate" placeholder="e.g. 10">
+    
+    <label>Withdrawal Period (Years)</label>
+    <input type="number" id="years" placeholder="e.g. 5">
+    
+    <button onclick="calculateSWP()">Calculate</button>
+    
+    <div class="result" id="swpResult"></div>
+  </div>
+
+  <script>
+    function calculateSWP() {
+      let P = parseFloat(document.getElementById('lumpSum').value);
+      let W = parseFloat(document.getElementById('withdrawal').value);
+      let r = parseFloat(document.getElementById('returnRate').value) / 100 / 12;
+      let n = parseInt(document.getElementById('years').value) * 12;
+
+      if (isNaN(P) || isNaN(W) || isNaN(r) || isNaN(n)) {
+        document.getElementById('swpResult').innerHTML = "Please fill all fields correctly.";
+        return;
+      }
+
+      let balance = P;
+      for (let i = 0; i < n; i++) {
+        balance = balance * (1 + r) - W;
+        if (balance <= 0) {
+          document.getElementById('swpResult').innerHTML = "Your funds will last for " + (i+1) + " months only.";
+          return;
+        }
+      }
+
+      document.getElementById('swpResult').innerHTML = 
+        "After " + (n/12) + " years, balance left: ₹" + balance.toFixed(2);
+    }
+  </script>
+</body>
+</html>
